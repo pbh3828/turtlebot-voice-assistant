@@ -25,7 +25,7 @@ flowchart LR
     subgraph Robot["로봇 (라즈베리파이)"]
         SP["EMEET USB 스피커폰<br/>녹음 · 재생"]
         BR["bringup<br/>라이다 · 모터 · 배터리"]
-        CAM["USB 카메라"]
+        CAM["라즈베리파이 카메라"]
     end
     subgraph PC["Remote PC (Ubuntu + ROS 2 Jazzy)"]
         ST["STT · TTS 노드"]
@@ -51,7 +51,7 @@ flowchart LR
 | --- | --- |
 | TurtleBot3 Burger (OpenCR, LDS 라이다, 라즈베리파이) | 조립 완료 |
 | EMEET USB 스피커폰 (마이크 2개, 360° 수음, 에코 캔슬링) | 구매 예정, 라이다 높이를 피해 장착 |
-| USB 카메라 (UVC, 640×480 이상) | 모델 미정, 로봇 앞쪽에 라이다를 피해 장착 |
+| 라즈베리파이 카메라 모듈 (CSI) | 터틀봇에 장착된 것 사용, 모듈 버전 확인 필요 |
 | Remote PC (Ubuntu 24.04) | 준비 완료 |
 
 ## 문서
