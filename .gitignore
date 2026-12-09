@@ -1,0 +1,22 @@
+# ROS 2 / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+
+# 비밀 정보
+.env
+
+# 로컬 데이터
+*.wav
+data/memos.json
+
+# 편집기
+.vscode/
+.idea/
+.DS_Store
