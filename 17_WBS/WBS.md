@@ -42,8 +42,8 @@ gantt
     1.9 WBS :done, 2026-12-09, 1d
     section 2. 환경 구축
     2.1 EMEET 스피커폰 주문·배송 :2026-12-10, 8d
-    2.2 Ubuntu 24.04 듀얼 부팅, NVIDIA 드라이버·CUDA :2026-12-10, 1d
-    2.3 PC ROS 2 Jazzy, TurtleBot3·Nav2 설치 :2026-12-11, 1d
+    2.2 NVIDIA 드라이버·CUDA 설치 (Ubuntu 22.04 듀얼 부팅 완료) :2026-12-10, 1d
+    2.3 PC ROS 2 Humble, TurtleBot3·Nav2 설치 :2026-12-11, 1d
     2.4 라즈베리파이 bringup·키보드 주행 확인 :2026-12-12, 1d
     2.5 카메라 모듈 버전 확인, camera_ros 설치 :2026-12-13, 2d
     2.6 저장소 src 구조, tva_interfaces 패키지 :2026-12-11, 1d
@@ -101,8 +101,8 @@ gantt
 | 1.9 | WBS | 17_WBS | 12/9 | 12/9 | 1 | 완료 |
 | **2** | **환경 구축** | | | | | |
 | 2.1 | EMEET 스피커폰 주문·배송 | - | 12/10 | 12/17 | 8 | 예정 |
-| 2.2 | Ubuntu 24.04 듀얼 부팅, NVIDIA 드라이버·CUDA | - | 12/10 | 12/10 | 1 | 예정 |
-| 2.3 | PC ROS 2 Jazzy, TurtleBot3·Nav2 설치 | - | 12/11 | 12/11 | 1 | 예정 |
+| 2.2 | NVIDIA 드라이버·CUDA 설치 (Ubuntu 22.04 듀얼 부팅 완료) | - | 12/10 | 12/10 | 1 | 예정 |
+| 2.3 | PC ROS 2 Humble, TurtleBot3·Nav2 설치 | - | 12/11 | 12/11 | 1 | 예정 |
 | 2.4 | 라즈베리파이 bringup·키보드 주행 확인 | - | 12/12 | 12/12 | 1 | 예정 |
 | 2.5 | 카메라 모듈 버전 확인, camera_ros 설치 | - | 12/13 | 12/14 | 2 | 예정 |
 | 2.6 | 저장소 src 구조, tva_interfaces 패키지 | src/ | 12/11 | 12/11 | 1 | 예정 |
