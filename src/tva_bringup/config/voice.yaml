@@ -3,13 +3,25 @@
   ros__parameters:
     wake_words: ["터틀아", "터틀", "터들아", "거틀아"]
     stop_words: ["멈춰", "정지", "스톱", "그만"]
+    # keyword (호출어·정지어)
     end_silence: 0.3
     listen_end_silence: 1.0
     max_utterance: 10.0
     listen_timeout: 5.0
+    quick_model: "small"
+    threshold_db: 12.0       # 주변 소음보다 이만큼 크면 말소리로 봄
+    min_db: -48.0            # 이보다 작은 소리는 말소리로 보지 않음
+    # stt (음성 인식)
     model: "medium"
     compute_type: "int8_float16"
+    beam_size: 5
     fail_no_speech: 0.6
     fail_logprob: -1.0
+    # tts (음성 합성)
+    engine: "edge"           # edge (Microsoft 온라인) / gtts (Google 온라인)
+    voice: "ko-KR-SunHiNeural"
+    speech_rate: "+0%"
     volume: 0.8
     night_volume: 0.5
+    night_start: 23
+    night_end: 7

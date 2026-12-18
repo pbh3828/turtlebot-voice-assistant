@@ -114,10 +114,10 @@ gantt
 | 3.4 | 주행 경로 기록 | 11_Trajectory | 12/21 | 12/21 | 1 | 예정 |
 | 3.5 | 이동 정밀도 측정 | 12_이동정밀도측정결과 | 12/21 | 12/22 | 2 | 예정 |
 | **4** | **음성 (tva_audio, tva_voice)** | | | | | |
-| 4.1 | audio_capture·audio_player 노드 | src/tva_audio | 12/12 | 12/13 | 2 | 예정 |
-| 4.2 | VAD, keyword_node (호출어·정지어) | src/tva_voice | 12/14 | 12/17 | 4 | 예정 |
-| 4.3 | stt_node | src/tva_voice | 12/16 | 12/18 | 3 | 예정 |
-| 4.4 | tts_node, 효과음, 고정 문구 | src/tva_voice | 12/18 | 12/20 | 3 | 예정 |
+| 4.1 | audio_capture·audio_player 노드 | src/tva_audio | 12/12 | 12/13 | 2 | 진행 |
+| 4.2 | VAD, keyword_node (호출어·정지어) | src/tva_voice | 12/14 | 12/17 | 4 | 진행 |
+| 4.3 | stt_node | src/tva_voice | 12/16 | 12/18 | 3 | 진행 |
+| 4.4 | tts_node, 효과음, 고정 문구 | src/tva_voice | 12/18 | 12/20 | 3 | 진행 |
 | 4.5 | 호출어·정지어 인식률 시험, 목록 보정 | 13_통합시험결과 | 12/22 | 12/24 | 3 | 예정 |
 | **5** | **에이전트 (tva_agent)** | | | | | |
 | 5.1 | ClaudeClient, ToolRegistry, 텍스트 명령 시험 (12/19 확인) | src/tva_agent | 12/12 | 12/14 | 3 | 완료 |

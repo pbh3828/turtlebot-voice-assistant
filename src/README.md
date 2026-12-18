@@ -81,3 +81,31 @@ ros2 topic pub --once /voice_command std_msgs/String "data: '리마인더 뭐 �
 ```
 리마인더는 `~/.tva/data/reminders.json`에 저장돼서 에이전트를 껐다 켜도 남아요.
 꺼져 있는 동안 시각이 지난 리마인더는 다시 켰을 때 "놓친 알림이 있어요."로 알려 줘요.
+
+## 음성 대화 (4.1~4.4)
+
+로봇 스피커폰 마이크 → PC(호출어·음성 인식·Claude·음성 합성) → 로봇 스피커폰 스피커
+
+### 로봇 (라즈베리파이)
+```bash
+cd ~ && git clone -b develop https://github.com/pbh3828/turtlebot-voice-assistant.git
+cd ~/turtlebot-voice-assistant
+colcon build --symlink-install --packages-select tva_interfaces tva_audio tva_bringup
+source install/setup.bash
+ros2 launch tva_bringup robot_audio.launch.py
+```
+
+### PC (처음 한 번 설치)
+```bash
+pip3 install --user "numpy<2" faster-whisper edge-tts gTTS nvidia-cublas-cu12 "nvidia-cudnn-cu12==9.*"
+```
+`numpy<2`는 ROS 2 Humble 패키지가 numpy 1 버전으로 만들어져 있어서 붙인다.
+
+### PC 실행
+```bash
+cd ~/turtlebot-voice-assistant/turtlebot-voice-assistant
+git pull && colcon build --symlink-install && source install/setup.bash
+ros2 launch tva_bringup pc_voice.launch.py
+```
+처음 실행하면 Whisper 모델(small 약 0.5GB, medium 약 1.5GB)을 내려받느라 몇 분 걸린다.
+"터틀아 지금 몇 시야"처럼 한 번에 말하거나, "터틀아" → 삑 소리 → 명령 순서로 말한다.

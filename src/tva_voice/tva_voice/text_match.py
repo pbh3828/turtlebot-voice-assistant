@@ -44,3 +44,15 @@ def has_stop(text: str, stop_words=DEFAULT_STOP_WORDS, max_len: int = 4) -> bool
     if not norm or len(norm) > max_len:
         return False
     return any(normalize(w) in norm for w in stop_words)
+
+
+# Whisper가 조용한 소리나 잡음에서 자주 지어내는 문장 (시험하며 추가)
+HALLUCINATIONS = ['시청해주셔서감사합니다', '구독과좋아요', '구독좋아요', '좋아요와구독',
+                  'mbc뉴스', '다음영상에서만나요', '자막제공', '끝까지시청']
+
+
+def is_hallucination(text: str) -> bool:
+    norm = normalize(text)
+    if not norm:
+        return True
+    return any(h in norm for h in HALLUCINATIONS)
