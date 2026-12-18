@@ -144,8 +144,10 @@ def test_client_tool_loop(setup):
     assert spoken == ['확인해 볼게요.']
     second = api.messages.calls[1]['messages']
     assert second[2]['content'][0]['content'] == '2026년 12월 19일 토요일 오후 2시 10분'
-    assert c.history == [{'role': 'user', 'content': '지금 몇 시야?'},
-                         {'role': 'assistant', 'content': '오후 2시 10분이에요.'}]
+    assert c.history[0] == {'role': 'user', 'content': '지금 몇 시야?'}
+    remembered = c.history[1]['content']
+    assert remembered.startswith('오후 2시 10분이에요.')
+    assert '[실행한 도구: get_time() -> 2026년 12월 19일 토요일 오후 2시 10분]' in remembered
 
 
 def test_client_max_rounds(setup):

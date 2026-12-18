@@ -11,6 +11,12 @@ class ClaudeUnavailable(Exception):
     """API 오류·타임아웃·인증 실패. AgentNode가 안내 멘트로 바꾼다 (SR-31)."""
 
 
+def _action_note(name: str, args: dict, result: str, limit: int = 120) -> str:
+    arg = ', '.join(f'{k}={v}' for k, v in args.items())
+    note = f'{name}({arg}) -> {result}'
+    return note if len(note) <= limit else note[:limit] + '…'
+
+
 def _blocks_text(blocks) -> str:
     return ''.join(getattr(b, 'text', '') for b in blocks if getattr(b, 'type', '') == 'text').strip()
 
@@ -48,6 +54,7 @@ class ClaudeClient:
         """명령 하나를 처리하고 최종 대답을 돌려준다. 취소되면 빈 문자열."""
         messages = list(self.history) + [{'role': 'user', 'content': text}]
         tools = registry.schemas()
+        actions: List[str] = []
         for _ in range(self.max_rounds):
             if cancel is not None and cancel.is_set():
                 return ''
@@ -55,7 +62,7 @@ class ClaudeClient:
             messages.append({'role': 'assistant', 'content': resp.content})
             spoken = _blocks_text(resp.content)
             if resp.stop_reason != 'tool_use':
-                self._remember(text, spoken)
+                self._remember(text, spoken, actions)
                 return spoken
             if spoken and on_speak is not None:
                 on_speak(spoken)  # "책상 자리로 갈게요"를 도구 실행 전에 먼저 말한다
@@ -65,13 +72,21 @@ class ClaudeClient:
                     if cancel is not None and cancel.is_set():
                         return ''
                     out = registry.execute(block.name, block.input or {})
+                    actions.append(_action_note(block.name, block.input or {}, out))
                     results.append({'type': 'tool_result', 'tool_use_id': block.id, 'content': out})
             messages.append({'role': 'user', 'content': results})
-        self._remember(text, TOO_LONG)
+        self._remember(text, TOO_LONG, actions)
         return TOO_LONG
 
-    def _remember(self, user_text: str, reply: str) -> None:
-        """텍스트만 기억한다. 도구 호출 내역은 넣지 않는다 (05 5.3, SR-08)."""
+    def _remember(self, user_text: str, reply: str, actions: Optional[List[str]] = None) -> None:
+        """대답과 함께 실제로 실행한 도구를 짧게 적어 기억한다 (05 5.3, SR-08).
+
+        도구 기록이 없으면 다음 명령에서 Claude가 지난 일을 했는지 확인하지 못해
+        같은 도구를 다시 실행할 수 있다 (2026-12-19 시험: 타이머 중복).
+        """
+        content = reply or '(대답 없음)'
+        if actions:
+            content += '\n[실행한 도구: ' + '; '.join(actions) + ']'
         self.history += [{'role': 'user', 'content': user_text},
-                         {'role': 'assistant', 'content': reply or '(대답 없음)'}]
+                         {'role': 'assistant', 'content': content}]
         self.history = self.history[-self.history_turns * 2:]
