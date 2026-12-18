@@ -3,8 +3,8 @@
 입력:  /voice_command (std_msgs/String), /voice/stop (std_msgs/Empty)
 출력:  /voice_reply (std_msgs/String), /agent/state (std_msgs/String), /agent/log (std_msgs/String, JSON)
 
-5.1·5.2 단계: Claude 호출, 시간·타이머·메모 도구, 타이머 알림, 정지.
-이동·카메라·배터리·리마인더는 다음 단계에서 붙인다.
+5.1~5.3 단계: Claude 호출, 시간·타이머·메모·리마인더 도구, 알림, 놓친 알림, 정지.
+이동·카메라·배터리는 다음 단계에서 붙인다. 리마인더 60초 전 출발은 이동(5.4)과 함께 붙인다.
 """
 import json
 import threading
@@ -19,11 +19,12 @@ from std_msgs.msg import Empty, String
 from .claude_client import ClaudeClient, ClaudeUnavailable
 from .env import load_env
 from .prompts import build_system_prompt
-from .scheduler import Scheduler, alarm_sentence
+from .places import load_place_names
+from .scheduler import Scheduler, alarm_sentence, missed_sentence
 from .state import AgentState, StateHolder
 from .stores import Stores
 from .timeutil import now_kst
-from .tools import memo_tools, time_tools
+from .tools import memo_tools, reminder_tools, time_tools
 from .tools.context import ToolContext
 from .tools.registry import ToolRegistry
 
@@ -60,16 +61,23 @@ class AgentNode(Node):
         self.state_pub.publish(String(data=AgentState.IDLE.value))
         self.cancel_event = threading.Event()
 
-        self.scheduler = Scheduler()
+        self.places = load_place_names(g('places_file'))
+        self.get_logger().info(f'등록 장소: {", ".join(self.places) or "없음"}')
+        stores = Stores()
+        self.scheduler = Scheduler(store=stores.reminders)
         self.registry = ToolRegistry(logger=self.get_logger())
-        ctx = ToolContext(stores=Stores(), scheduler=self.scheduler)
+        ctx = ToolContext(stores=stores, scheduler=self.scheduler)
         time_tools.register(self.registry, ctx)
         memo_tools.register(self.registry, ctx)
+        reminder_tools.register(self.registry, ctx, self.places)
+        n = len(self.scheduler.list('reminder'))
+        if n or self.scheduler.missed:
+            self.get_logger().info(f'저장된 리마인더 {n}개 복원, 놓친 알림 {len(self.scheduler.missed)}개')
 
         self.claude = None
         if os.environ.get('ANTHROPIC_API_KEY'):
             self.claude = ClaudeClient(
-                model=model, system_prompt=build_system_prompt,
+                model=model, system_prompt=lambda: build_system_prompt(self.places),
                 max_rounds=g('max_tool_rounds'), history_turns=g('history_turns'),
                 timeout=g('api_timeout'))
         else:
@@ -139,11 +147,14 @@ class AgentNode(Node):
                 self.state.set(AgentState.IDLE)
 
     def on_tick(self) -> None:
-        self._pending_alerts.extend(self.scheduler.pop_due())
+        missed = self.scheduler.take_missed()
+        if missed:  # 시작 후 첫 tick에서 한 번 (06 VR-13)
+            self._pending_alerts.append(missed_sentence(missed, now_kst().date()))
+        self._pending_alerts.extend(alarm_sentence(a) for a in self.scheduler.pop_due())
         if self._pending_alerts and self.state.get() == AgentState.IDLE:
-            alarm = self._pending_alerts.pop(0)
+            sentence = self._pending_alerts.pop(0)
             self.state.set(AgentState.ALERTING)
-            self.say(alarm_sentence(alarm))
+            self.say(sentence)
             self.state.set(AgentState.IDLE)
 
 

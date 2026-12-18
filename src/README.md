@@ -73,3 +73,11 @@ cd src/tva_voice && python3 -m pytest test
 cd src/tva_vision && python3 -m pytest test
 cd src/tva_agent && python3 -m pytest test
 ```
+
+### 리마인더 시험 (5.3)
+```bash
+ros2 topic pub --once /voice_command std_msgs/String "data: '2분 뒤 시각에 물 마시라고 알려줘'"
+ros2 topic pub --once /voice_command std_msgs/String "data: '리마인더 뭐 있어?'"
+```
+리마인더는 `~/.tva/data/reminders.json`에 저장돼서 에이전트를 껐다 켜도 남아요.
+꺼져 있는 동안 시각이 지난 리마인더는 다시 켰을 때 "놓친 알림이 있어요."로 알려 줘요.

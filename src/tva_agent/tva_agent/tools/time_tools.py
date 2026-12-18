@@ -24,7 +24,7 @@ def register(registry: ToolRegistry, ctx: ToolContext) -> None:
         return f'{minutes}분 타이머 설정, {spoken_time(alarm.due)}에 끝남 (번호 {alarm.id})'
 
     def list_timers(_args: dict) -> str:
-        timers = [a for a in ctx.scheduler.list() if a.kind == 'timer']
+        timers = ctx.scheduler.list('timer')
         if not timers:
             return '타이머 없음'
         return ' / '.join(f'{a.id}번 {a.text} {spoken_time(a.due)}에 끝남' for a in timers)
@@ -34,7 +34,7 @@ def register(registry: ToolRegistry, ctx: ToolContext) -> None:
             alarm_id = int(args.get('id'))
         except (TypeError, ValueError):
             return '실패: 취소할 타이머 번호가 필요함'
-        return f'{alarm_id}번 타이머 취소' if ctx.scheduler.cancel(alarm_id) else f'실패: {alarm_id}번 타이머 없음'
+        return f'{alarm_id}번 타이머 취소' if ctx.scheduler.cancel(alarm_id, kind='timer') else f'실패: {alarm_id}번 타이머 없음'
 
     registry.register(Tool('get_time', '현재 날짜, 요일, 시각을 한국 표준시로 알려준다.', NO_INPUT, get_time))
     registry.register(Tool(
