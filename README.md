@@ -50,7 +50,8 @@ flowchart LR
 | 구성 요소 | 비고 |
 | --- | --- |
 | TurtleBot3 Burger (OpenCR, LDS 라이다, 라즈베리파이) | 조립 완료 |
-| EMEET USB 스피커폰 (마이크 2개, 360° 수음, 에코 캔슬링) | 구매 예정, 라이다 높이를 피해 장착 |
+| EMEET OfficeCore M1A USB 스피커폰 | 동작 확인 (ALSA 카드 이름 `M1A`), 라이다 높이를 피해 장착 |
+| ipTIME AX2000U USB Wi-Fi 동글 | 로봇 Wi-Fi (`wlxb0386cf7d2b8`) |
 | 라즈베리파이 카메라 모듈 (CSI) | 터틀봇에 장착된 것 사용, 모듈 버전 확인 필요 |
 | Remote PC (Ubuntu 22.04 듀얼 부팅, GTX 1660 SUPER) | 준비 완료 |
 
