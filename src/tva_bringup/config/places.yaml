@@ -1,0 +1,8 @@
+# 등록 장소 (07 10.1). 좌표는 방 지도를 만든 뒤 10_경유점에서 측정해 채운다.
+places:
+  책상 자리: {x: 0.0, y: 0.0, yaw: 0.0, user_spot: true}
+  침대 자리: {x: 0.0, y: 0.0, yaw: 0.0, user_spot: true}
+  방 가운데: {x: 0.0, y: 0.0, yaw: 0.0, user_spot: false}
+  충전 위치: {x: 0.0, y: 0.0, yaw: 0.0, user_spot: false}
+default_user_spot: null      # 처음 켰을 때 기본 자리 (미정)
+standby_place: null          # 평소 대기 위치 (미정)

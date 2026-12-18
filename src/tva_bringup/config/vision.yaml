@@ -1,0 +1,10 @@
+# 사람 인식 설정 (05 4.1, 7장)
+person_detector:
+  ros__parameters:
+    model_path: "yolo_nano.pt"
+    conf: 0.5
+    hfov_deg: 62.2          # 카메라 모듈 v2 (IMX219)
+    rotate_180: true        # 카메라가 뒤집혀 장착됨
+    cam_offset_x: 0.0
+    cam_offset_y: 0.0
+    max_rate: 10.0

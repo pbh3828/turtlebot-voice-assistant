@@ -1,0 +1,17 @@
+# 에이전트 설정 (05 7장)
+claude_agent:
+  ros__parameters:
+    model: "claude-sonnet-5-5"
+    max_tool_rounds: 8
+    history_turns: 10
+    api_timeout: 10.0
+    nav_timeout: 180.0
+    alert_lead: 60.0
+    battery_low_v: 11.0
+    battery_hold: 30.0
+    battery_repeat: 300.0
+    weather_nx: 59          # 서울특별시 서대문구
+    weather_ny: 127
+    search_time: 30.0
+    approach_keep: 1.0
+    camera_stale: 5.0

@@ -1,0 +1,7 @@
+# camera_ros 설정 (04 4.6). 2026-12-19 로봇에서 확인한 값.
+camera:
+  ros__parameters:
+    width: 640
+    height: 480
+    format: "BGR888"        # 기본 NV21은 rqt에서 깨져 보임
+    # orientation: 180      # 동작하면 켜고, vision.yaml의 rotate_180을 false로

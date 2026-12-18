@@ -1,0 +1,6 @@
+# EMEET OfficeCore M1A (ALSA 카드 이름 M1A, 05 2.1)
+/**:
+  ros__parameters:
+    device: "M1A"
+    sample_rate: 16000
+    chunk: 512

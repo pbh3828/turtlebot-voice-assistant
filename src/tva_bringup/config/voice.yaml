@@ -1,0 +1,15 @@
+# 음성 처리 설정 (05 3장, 7장)
+/**:
+  ros__parameters:
+    wake_words: ["터틀아", "터틀", "터들아", "거틀아"]
+    stop_words: ["멈춰", "정지", "스톱", "그만"]
+    end_silence: 0.3
+    listen_end_silence: 1.0
+    max_utterance: 10.0
+    listen_timeout: 5.0
+    model: "medium"
+    compute_type: "int8_float16"
+    fail_no_speech: 0.6
+    fail_logprob: -1.0
+    volume: 0.8
+    night_volume: 0.5
