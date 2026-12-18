@@ -6,7 +6,7 @@
 | `tva_audio` | 로봇 | audio_capture_node, audio_player_node | 뼈대 |
 | `tva_voice` | PC | keyword_node, stt_node, tts_node, text_match | 뼈대 (text_match 구현·시험 완료) |
 | `tva_vision` | PC | person_detector_node, geometry | 뼈대 (geometry 구현·시험 완료) |
-| `tva_agent` | PC | agent_node, monitor_node, 도구, 스케줄러 | 뼈대 (state, stores, battery, registry 구현·시험 완료) |
+| `tva_agent` | PC | agent_node, monitor_node, 도구, 스케줄러 | agent_node 동작 (Claude 호출, 시간·타이머·메모 도구, 타이머 알림, 정지). 이동·카메라·리마인더 예정 |
 | `tva_bringup` | 로봇, PC | launch, config, maps, sounds, systemd | 설정값 채움 |
 
 설계는 `04_소프트웨어설계서`, `05_상세설계명세서`, `07_인터페이스명세서`를 따른다. 코드의 `TODO(05 x.x)`는 구현할 절을 가리킨다.
@@ -31,6 +31,29 @@ source install/setup.bash
 
 ```bash
 source ~/turtlebot-voice-assistant/install/setup.bash
+```
+
+## 준비 (PC)
+
+```bash
+sudo apt install -y python3-pip python3-colcon-common-extensions
+pip3 install --user anthropic brotli    # brotli는 Ubuntu 22.04 기본 버전과 충돌해서 같이 올림
+```
+
+`~/.tva/.env`에 `ANTHROPIC_API_KEY`와 `CLAUDE_MODEL`(기본 `claude-haiku-5-5`)을 넣는다.
+
+## 에이전트만 텍스트로 시험
+
+```bash
+# 터미널 1
+ros2 run tva_agent agent_node
+# 터미널 2
+ros2 topic echo /voice_reply
+# 터미널 3
+ros2 topic pub --once /voice_command std_msgs/String "data: '지금 몇 시야?'"
+ros2 topic pub --once /voice_command std_msgs/String "data: '1분 타이머 맞춰줘'"
+ros2 topic pub --once /voice_command std_msgs/String "data: '우유 사기 메모해줘'"
+ros2 topic pub --once /voice/stop std_msgs/Empty "{}"
 ```
 
 ## 실행

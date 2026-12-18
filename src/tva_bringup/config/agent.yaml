@@ -1,7 +1,7 @@
 # 에이전트 설정 (05 7장)
 claude_agent:
   ros__parameters:
-    model: "claude-sonnet-5-5"
+    model: "claude-haiku-5-5"   # ~/.tva/.env의 CLAUDE_MODEL이 있으면 그 값을 씀
     max_tool_rounds: 8
     history_turns: 10
     api_timeout: 10.0
