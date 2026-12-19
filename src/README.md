@@ -94,6 +94,12 @@ colcon build --symlink-install --packages-select tva_interfaces tva_audio tva_br
 source install/setup.bash
 ros2 launch tva_bringup robot_audio.launch.py
 ```
+스피커 소리가 안 나면 음량을 확인한다. 처음에는 `PCM`이 0%였다.
+```bash
+amixer -c M1A                     # Mono: Playback 0 [0%] 이면 음량 0
+amixer -c M1A set PCM 30% unmute  # 30%가 적당했음
+sudo alsactl store                # 재부팅 후에도 유지
+```
 
 ### PC (처음 한 번 설치)
 ```bash

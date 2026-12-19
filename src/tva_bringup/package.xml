@@ -12,10 +12,8 @@
   <exec_depend>camera_ros</exec_depend>
   <exec_depend>turtlebot3_bringup</exec_depend>
   <exec_depend>nav2_bringup</exec_depend>
-  <exec_depend>tva_audio</exec_depend>
-  <exec_depend>tva_voice</exec_depend>
-  <exec_depend>tva_vision</exec_depend>
-  <exec_depend>tva_agent</exec_depend>
+  <!-- tva_audio(로봇), tva_voice·tva_vision·tva_agent(PC)는 일부러 적지 않는다.
+       적어 두면 로봇에서 tva_bringup만 빌드할 때 PC용 패키지까지 요구한다 (2026-12-19). -->
   <test_depend>python3-pytest</test_depend>
   <export>
     <build_type>ament_python</build_type>
