@@ -1,0 +1,8 @@
+image: room_raw.pgm
+mode: trinary
+resolution: 0.05
+origin: [-2.68, -2.36, 0]
+negate: 0
+occupied_thresh: 0.65
+# 회색(205)은 (255-205)/255 = 0.196 이라, 0.25로 두면 '빈 곳'으로 읽힌다. TurtleBot3 지도처럼 0.196으로 둔다.
+free_thresh: 0.196
