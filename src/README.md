@@ -115,3 +115,13 @@ ros2 launch tva_bringup pc_voice.launch.py
 ```
 처음 실행하면 Whisper 모델(small 약 0.5GB, medium 약 1.5GB)을 내려받느라 몇 분 걸린다.
 "터틀아 지금 몇 시야"처럼 한 번에 말하거나, "터틀아" → 삑 소리 → 명령 순서로 말한다.
+
+## 웹 캘린더 (Google Calendar 대신)
+
+`pc_voice.launch.py`를 실행하면 웹 캘린더(`monitor_node`)도 같이 뜬다.
+
+- PC에서: http://localhost:8080
+- 휴대폰(같은 집 Wi-Fi): http://192.168.200.190:8080
+- 말로: "터틀아, 오늘 일정 뭐 있어?", "터틀아, 내일 오후 3시에 치과 일정 넣어줘"
+- 시각이 있는 일정은 기본 10분 전에 터틀이 말로 알려준다
+- 일정 파일: `~/.tva/data/events.json` (로그인 없음, 집 Wi-Fi 안에서만 사용)

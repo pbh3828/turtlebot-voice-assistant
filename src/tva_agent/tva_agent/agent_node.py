@@ -8,6 +8,7 @@
 """
 import json
 import threading
+import time
 
 import rclpy
 from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
@@ -24,7 +25,8 @@ from .scheduler import Scheduler, alarm_sentence, missed_sentence
 from .state import AgentState, StateHolder
 from .stores import Stores
 from .timeutil import now_kst
-from .tools import memo_tools, reminder_tools, time_tools
+from .events import EventStore, notify_sentence
+from .tools import calendar_tools, memo_tools, reminder_tools, time_tools
 from .tools.context import ToolContext
 from .tools.registry import ToolRegistry
 
@@ -70,6 +72,10 @@ class AgentNode(Node):
         time_tools.register(self.registry, ctx)
         memo_tools.register(self.registry, ctx)
         reminder_tools.register(self.registry, ctx, self.places)
+        self.events = EventStore()
+        calendar_tools.register(self.registry, ctx, self.events)
+        self._notified = set()
+        self._last_event_check = 0.0
         n = len(self.scheduler.list('reminder'))
         if n or self.scheduler.missed:
             self.get_logger().info(f'저장된 리마인더 {n}개 복원, 놓친 알림 {len(self.scheduler.missed)}개')
@@ -151,6 +157,15 @@ class AgentNode(Node):
         if missed:  # 시작 후 첫 tick에서 한 번 (06 VR-13)
             self._pending_alerts.append(missed_sentence(missed, now_kst().date()))
         self._pending_alerts.extend(alarm_sentence(a) for a in self.scheduler.pop_due())
+        now_m = time.monotonic()
+        if now_m - self._last_event_check >= 20.0:  # 캘린더 일정 알림 (파일은 20초마다 확인)
+            self._last_event_check = now_m
+            now = now_kst()
+            try:
+                for ev in self.events.due_notifications(now, self._notified):
+                    self._pending_alerts.append(notify_sentence(ev, now))
+            except Exception as e:
+                self.get_logger().warn(f'일정 알림 확인 실패: {e!r}')
         if self._pending_alerts and self.state.get() == AgentState.IDLE:
             sentence = self._pending_alerts.pop(0)
             self.state.set(AgentState.ALERTING)

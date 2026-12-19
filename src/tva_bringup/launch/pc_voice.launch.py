@@ -1,4 +1,4 @@
-"""PC에서 실행: 음성 대화만 (호출어·인식·합성·에이전트). 지도·카메라 없이 시험할 때 쓴다."""
+"""PC에서 실행: 음성 대화 (호출어·인식·합성·에이전트) + 웹 캘린더. 지도·카메라 없이 쓸 때."""
 import os
 
 from ament_index_python.packages import get_package_share_directory
@@ -16,4 +16,5 @@ def generate_launch_description():
         Node(package='tva_agent', executable='agent_node', name='claude_agent',
              parameters=[os.path.join(cfg, 'agent.yaml'), {'places_file': os.path.join(cfg, 'places.yaml')}],
              output='screen'),
+        Node(package='tva_agent', executable='monitor_node', name='monitor', output='screen'),
     ])
