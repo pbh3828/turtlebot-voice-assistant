@@ -68,7 +68,8 @@ class AudioPlayerNode(Node):
     def _open(self) -> None:
         if self._proc is None or self._proc.poll() is not None:
             self._proc = subprocess.Popen(aplay_cmd(self.device, self.rate),
-                                          stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+                                          stdin=subprocess.PIPE, stderr=subprocess.PIPE)
+            self._bytes = 0
 
     def _close(self, kill: bool = False) -> None:
         with self._lock:
@@ -81,7 +82,14 @@ class AudioPlayerNode(Node):
             else:
                 p.stdin.close()
                 p.wait(timeout=5.0)
-        except Exception:
+                err = p.stderr.read().decode(errors='ignore').strip() if p.stderr else ''
+                secs = getattr(self, '_bytes', 0) / 2 / self.rate
+                if p.returncode != 0 or err:
+                    self.get_logger().error(f'aplay 오류 (코드 {p.returncode}): {err[-300:]}')
+                else:
+                    self.get_logger().info(f'재생 완료 {secs:.1f}초')
+        except Exception as e:
+            self.get_logger().error(f'aplay 종료 오류: {e!r}')
             p.kill()
 
     def _play_loop(self) -> None:
@@ -106,8 +114,10 @@ class AudioPlayerNode(Node):
                     proc = self._proc
                 proc.stdin.write(data)
                 proc.stdin.flush()
-            except (BrokenPipeError, AttributeError, OSError):
-                self._close(kill=True)
+                self._bytes += len(data)
+            except (BrokenPipeError, AttributeError, OSError) as e:
+                self.get_logger().error(f'aplay에 쓰기 실패: {e!r}')
+                self._close()
             last = time.monotonic()
 
 
