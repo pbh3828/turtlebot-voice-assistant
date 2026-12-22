@@ -23,11 +23,13 @@ class SttNode(Node):
         p('fail_no_speech', 0.6)
         p('fail_logprob', -1.0)
         p('wake_words', ['터틀아', '터틀', '터들아', '거틀아'])
+        p('hotwords', '터틀아 브리핑 일정 메모 리마인더 타이머 날씨 캘린더')
         g = lambda n: self.get_parameter(n).value  # noqa: E731
         self.beam = int(g('beam_size'))
         self.fail_ns = float(g('fail_no_speech'))
         self.fail_lp = float(g('fail_logprob'))
         self.wake_words = list(g('wake_words'))
+        self.hotwords = str(g('hotwords'))
         self.whisper = Whisper(g('model'), 'cuda', g('compute_type'), log=self.get_logger().info)
         self.cmd_pub = self.create_publisher(String, 'voice_command', 10)
         self.reply_pub = self.create_publisher(String, 'voice_reply', 10)
@@ -37,7 +39,7 @@ class SttNode(Node):
 
     def _on_utterance(self, msg: AudioChunk) -> None:
         audio = to_numpy(msg.data)
-        r = self.whisper.transcribe(audio, beam_size=self.beam, hotwords=self.wake_words[0])
+        r = self.whisper.transcribe(audio, beam_size=self.beam, hotwords=self.hotwords)
         self.get_logger().info(f'인식 ({len(audio) / 16000:.1f}초, logprob {r.avg_logprob:.2f}, '
                                f'no_speech {r.no_speech_prob:.2f}): {r.text}')
         if self._is_failed(r.text, r.avg_logprob, r.no_speech_prob):

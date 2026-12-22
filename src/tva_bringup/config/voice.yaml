@@ -6,6 +6,7 @@
     # keyword (호출어·정지어)
     end_silence: 0.3
     listen_end_silence: 1.0
+    continue_window: 0.8     # "터틀아 오늘…" 뒤에 이어지는 말을 기다리는 시간
     max_utterance: 10.0
     listen_timeout: 5.0
     quick_model: "small"
@@ -13,6 +14,7 @@
     min_db: -48.0            # 이보다 작은 소리는 말소리로 보지 않음
     # stt (음성 인식)
     model: "medium"
+    hotwords: "터틀아 브리핑 일정 메모 리마인더 타이머 날씨 캘린더"   # 잘 틀리는 단어를 알려 줌
     compute_type: "int8_float16"
     beam_size: 5
     fail_no_speech: 0.6
