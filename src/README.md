@@ -125,3 +125,11 @@ ros2 launch tva_bringup pc_voice.launch.py
 - 말로: "터틀아, 오늘 일정 뭐 있어?", "터틀아, 내일 오후 3시에 치과 일정 넣어줘"
 - 시각이 있는 일정은 기본 10분 전에 터틀이 말로 알려준다
 - 일정 파일: `~/.tva/data/events.json` (로그인 없음, 집 Wi-Fi 안에서만 사용)
+
+## 날씨 (기상청 단기예보)
+
+`~/.tva/.env`에 `KMA_SERVICE_KEY=`(공공데이터포털 Decoding 키)를 넣고 확인한다.
+```bash
+ros2 run tva_agent weather_check
+```
+`SERVICE_KEY_IS_NOT_REGISTERED`면 승인 후 1시간쯤 기다린다. 말로는 "터틀아, 오늘 날씨 어때?", "터틀아, 오늘 브리핑해줘".

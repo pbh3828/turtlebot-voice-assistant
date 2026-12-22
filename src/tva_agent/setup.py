@@ -23,6 +23,7 @@ setup(
             'agent_node = tva_agent.agent_node:main',
             'monitor_node = tva_agent.monitor_node:main',
             'where_am_i = tva_agent.where_am_i:main',
+            'weather_check = tva_agent.weather_check:main',
         ],
     },
 )

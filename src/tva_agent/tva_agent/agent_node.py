@@ -26,7 +26,8 @@ from .state import AgentState, StateHolder
 from .stores import Stores
 from .timeutil import now_kst
 from .events import EventStore, notify_sentence
-from .tools import calendar_tools, memo_tools, reminder_tools, time_tools
+from .kma import KmaWeather
+from .tools import calendar_tools, memo_tools, reminder_tools, time_tools, weather_tools
 from .tools.context import ToolContext
 from .tools.registry import ToolRegistry
 
@@ -46,6 +47,8 @@ class AgentNode(Node):
         p('history_turns', 10)
         p('api_timeout', 10.0)
         p('places_file', '')
+        p('weather_nx', 59)
+        p('weather_ny', 127)
         g = lambda n: self.get_parameter(n).value  # noqa: E731
 
         names = load_env()
@@ -74,6 +77,7 @@ class AgentNode(Node):
         reminder_tools.register(self.registry, ctx, self.places)
         self.events = EventStore()
         calendar_tools.register(self.registry, ctx, self.events)
+        weather_tools.register(self.registry, ctx, KmaWeather(int(g('weather_nx')), int(g('weather_ny'))))
         self._notified = set()
         self._last_event_check = 0.0
         n = len(self.scheduler.list('reminder'))
